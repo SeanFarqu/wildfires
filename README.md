@@ -1,56 +1,18 @@
-# Wildland Fires Mapping Project
+# US Wildfire Map
 
-This project visualizes wildland fire data in the USA using GIS software and Python. The data is retrieved from the ArcGIS Living Atlas, and the interactive map is created using the `folium` library. The map displays fire perimeters and centroids, providing a clear visual representation of wildland fires.
+Pulls the "USA Wildfire Activity" layer from Esri's ArcGIS Living Atlas and draws it on an interactive Folium map: each fire's perimeter, and a marker at its centre that shows its name when clicked.
 
-## Project Overview
+## How it works
 
-- **Data Source:** ArcGIS Living Atlas ("USA Wildfire Activity" layer)
-- **Libraries Used:** ArcGIS API for Python, GeoPandas, Pandas, Folium
-- **Output:** Interactive HTML map with fire perimeters and centroids
+- Connects to ArcGIS Online anonymously with the ArcGIS API for Python, finds the layer by search and reads every feature.
+- Keeps each incident's name, discovery date, daily acres and shape, and converts them to a GeoPandas frame to find each fire's centre.
+- Draws perimeters in red and centres in blue, and saves the map to `wildland_fires_map.html`.
 
-## Features
-
-- Retrieve wildland fire data using the ArcGIS API for Python
-- Convert the data to a GeoPandas DataFrame for spatial analysis
-- Visualize fire perimeters and centroids on an interactive Folium map
-- Save the interactive map as an HTML file
-
-## Installation
-
-To run this project, you need to have Python installed along with the following libraries:
+## Run it
 
 ```bash
-pip install arcgis geopandas pandas folium
+pip install arcgis geopandas pandas folium matplotlib
+jupyter notebook Wildfires_visualize.ipynb
 ```
 
-## Usage
-
-1. **Clone the repository:**
-
-```bash
-git clone https://github.com/SeanFarqu/wildfires.git
-cd wildfires
-```
-
-2. **Run the script:**
-
-```bash
-python Wildfires_visualize.py
-```
-
-3. **Open the generated map:**
-
-The script will generate an HTML file named `wildland_fires_map.html`. Open this file in your web browser to view the interactive map.
-
-## Script Details
-
-- **`Wildfires_visualize.py`**: The main script that retrieves data, processes it, and generates the interactive map.
-
-## Example Output
-
-The generated map will display fire perimeters in red and centroids in blue. Clicking on a centroid marker will show the fire name.
-
-## Contributing
-
-If you have suggestions for improvements or find any issues, please open an issue or submit a pull request.
-
+The layer is live, so each run maps the fires active at that moment. `wildland_fires_map.html` is the map from my run in June 2024.
